@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Cold Email Generator</title>
+
+<style>
+
+body{
+    background:#121212;
+    color:white;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    background:#1e1e1e;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#2c2c2c;
+    color:white;
+    box-sizing:border-box;
+    font-size:16px;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#4CAF50;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+.output{
+    margin-top:20px;
+    background:#2c2c2c;
+    padding:20px;
+    border-radius:10px;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    line-height:1.7;
+}
+
+pre{
+    white-space:pre-wrap;
+}
+
+.copy-btn{
+    background:#2196F3;
+}
+
+.copy-btn:hover{
+    background:#1976D2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Cold Email Generator</h1>
+
+    <form
+    action="/generate"
+    method="POST"
+    enctype="multipart/form-data"
+    onsubmit="showLoading()"
+>
+
+        <input
+            type="text"
+            name="company"
+            placeholder="Company Name"
+            required
+        >
+
+        <input
+            type="text"
+            name="role"
+            placeholder="Role"
+            required
+        >
+
+        <input
+            type="text"
+            name="website"
+            placeholder="Company Website Link"
+        >
+
+        <textarea
+            name="job_description"
+            placeholder="Paste Job Description Here"
+        ></textarea>
+
+        <select name="tone" required>
+
+            <option value="">Select Tone</option>
+
+            <option value="Professional">Professional</option>
+
+            <option value="Friendly">Friendly</option>
+
+            <option value="Confident">Confident</option>
+
+            <option value="Formal">Formal</option>
+
+        </select>
+
+        <input
+            type="file"
+            name="resume"
+            accept=".pdf"
+        >
+
+        <button type="submit">
+            Generate Email
+        </button>
+
+    </form>
+    <div id="loading" style="display:none; text-align:center; margin-top:20px;">
+
+    <h3>Generating Email...</h3>
+
+</div>
+
+    {% if email %}
+
+    <div class="output" id="emailOutput">
+        <pre>{{ email }}</pre>
+    </div>
+
+    <button
+        class="copy-btn"
+        onclick="copyEmail()"
+    >
+        Copy Email
+    </button>
+    <a
+href="/download?email={{ email }}">
+
+<button>
+
+Download PDF
+
+</button>
+<a href="/history">
+
+<button>
+
+View History
+
+</button>
+
+</a>
+
+</a>
+
+    {% endif %}
+
+</div>
+
+<script>
+
+function copyEmail(){
+
+    let text =
+        document.getElementById(
+            "emailOutput"
+        ).innerText;
+
+    navigator.clipboard.writeText(text);
+
+    alert("Email copied!");
+
+}
+
+</script>
+<script>
+
+function showLoading(){
+
+    document.getElementById(
+        "loading"
+    ).style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

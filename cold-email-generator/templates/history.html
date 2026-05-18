@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Email History</title>
+
+<style>
+
+body{
+    background:#121212;
+    color:white;
+    font-family:Arial;
+    padding:20px;
+}
+
+.card{
+    background:#1e1e1e;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Email History</h1>
+
+{% for email in emails %}
+
+<div class="card">
+
+<h3>{{ email[1] }}</h3>
+
+<p><strong>Role:</strong> {{ email[2] }}</p>
+
+<p><strong>Tone:</strong> {{ email[3] }}</p>
+
+<pre>{{ email[4] }}</pre>
+
+</div>
+
+{% endfor %}
+
+</body>
+
+</html>
